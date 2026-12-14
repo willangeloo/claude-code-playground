@@ -1,0 +1,26 @@
+{
+  "name": "claude-code-playground-mods",
+  "owner": {
+    "name": "Claude Code DevRel, fork with a local Token Weather update"
+  },
+  "metadata": {
+    "description": "Example mods from claude-code-playground, installable from the repository root. Token Weather is the 0.2 update in this fork. Shared as-is."
+  },
+  "plugins": [
+    {
+      "name": "token-weather",
+      "source": "./claude-code/mods/token-weather",
+      "description": "A live forecast of the context window above the prompt, with the session's estimated API cost and plan limits."
+    },
+    {
+      "name": "blast-radius",
+      "source": "./claude-code/mods/blast-radius",
+      "description": "Holds risky shell commands and shows what they would change, with Proceed and Cancel buttons."
+    },
+    {
+      "name": "replay-theater",
+      "source": "./claude-code/mods/replay-theater",
+      "description": "Step through the file edits Claude made in the last turn, one diff at a time."
+    }
+  ]
+}

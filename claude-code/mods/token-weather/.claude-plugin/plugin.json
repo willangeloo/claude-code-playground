@@ -1,8 +1,37 @@
 {
   "name": "token-weather",
-  "version": "0.1.0",
-  "description": "A live forecast of the context window, drawn above the prompt: a weather icon, the fill percentage, and a chart of the last turns.",
+  "version": "0.2.0",
+  "description": "A live forecast of the context window above the prompt: weather icon, fill, a chart of the last turns, the session's estimated API cost and plan limits.",
   "author": {
-    "name": "Claude Code DevRel"
+    "name": "Claude Code DevRel, cost line added locally"
+  },
+  "license": "Apache-2.0",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "currency": {
+      "type": "string",
+      "title": "Cost currency",
+      "description": "Show the session's estimated cost in euros, dollars, or both.",
+      "options": ["EUR", "USD", "both"],
+      "default": "EUR"
+    },
+    "liveRate": {
+      "type": "boolean",
+      "title": "Fetch the daily ECB rate",
+      "description": "Once a day, fetch the European Central Bank USD to EUR rate from api.frankfurter.dev. Off: use the fallback rate only.",
+      "default": true
+    },
+    "fallbackRate": {
+      "type": "number",
+      "title": "Fallback USD to EUR rate",
+      "description": "Euros per dollar, used when the live rate is off or cannot be fetched.",
+      "default": 0.92
+    },
+    "showLimits": {
+      "type": "boolean",
+      "title": "Show plan limits",
+      "description": "On a subscription, show how much of the 5-hour and weekly limits is used.",
+      "default": true
+    }
   }
 }
